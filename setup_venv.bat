@@ -1,44 +1,53 @@
 @echo off
-REM Script para configurar o Virtual Environment para o projeto
-REM Este script cria um venv em C:\.venv\gestor_filas
+REM ============================================================
+REM  Setup Virtual Environment — Gestor de Filas Acompanhamento LM
+REM  Cria venv em C:\.venv\gestor_filas (fora do OneDrive).
+REM  Instala: pandas, numpy, openpyxl, nbconvert, ipykernel
+REM ============================================================
 
 echo.
 echo ========================================
-echo Configurando Virtual Environment
+echo  Virtual Environment — Gestor de Filas
 echo ========================================
 echo.
 
-REM Verificar se Python está instalado
+REM Verificar Python
 python --version >nul 2>&1
 if errorlevel 1 (
-    echo ERRO: Python não está instalado ou não está no PATH
+    echo [ERRO] Python nao encontrado no PATH.
     pause
     exit /b 1
 )
 
-echo [1/3] Criando diretório C:\.venv...
+set "VENV_DIR=C:\.venv\gestor_filas"
+set "PYTHON_EXE=%VENV_DIR%\Scripts\python.exe"
+
+echo [1/4] Criando diretorio %VENV_DIR%...
 if not exist "C:\.venv" mkdir "C:\.venv"
 
-echo [2/3] Criando Virtual Environment em C:\.venv\gestor_filas...
-python -m venv "C:\.venv\gestor_filas"
-
+echo [2/4] Criando Virtual Environment...
+python -m venv "%VENV_DIR%"
 if errorlevel 1 (
-    echo ERRO: Falha ao criar o Virtual Environment
+    echo [ERRO] Falha ao criar o venv.
     pause
     exit /b 1
 )
 
-echo [3/3] Instalando dependências...
+echo [3/4] Atualizando pip...
+"%PYTHON_EXE%" -m pip install --upgrade pip --quiet
+
+echo [4/4] Instalando dependencias...
 cd /d "%~dp0"
-"C:\.venv\gestor_filas\Scripts\python.exe" -m pip install --upgrade pip
-"C:\.venv\gestor_filas\Scripts\python.exe" -m pip install -r requirements.txt
+"%PYTHON_EXE%" -m pip install -r requirements.txt --quiet
 
 echo.
 echo ========================================
-echo Setup concluído com sucesso!
+echo  Setup concluido com sucesso!
 echo ========================================
 echo.
-echo Virtual Environment está em: C:\.venv\gestor_filas
-echo Python executável: C:\.venv\gestor_filas\Scripts\python.exe
+echo  venv    : %VENV_DIR%
+echo  Python  : %PYTHON_EXE%
+echo.
+echo  Proximo passo: execute setup_task_scheduler.bat
 echo.
 pause

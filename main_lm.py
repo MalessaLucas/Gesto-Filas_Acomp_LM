@@ -999,7 +999,9 @@ protocolos_por_agente = protocolos_por_agente.sort_values(by='Protocolo (BD)', a
 
 # %%
 def primeira_parte():
-    # Importando arquivo gerado na Função 1
+    global df3, df4, protocolos_por_agente
+
+    # Importando arquivo gerado na Função 1 (atualizado pela execução anterior)
     relacao_fila_ec_agente = pd.read_csv('arquivos_auxiliares/relacao_fila_ec_agente.csv', encoding='utf-8',sep=';')
 
     # Criando df3 sem coluna Nome
@@ -1025,6 +1027,11 @@ def distribuir_protocolos(df4, protocolos_por_agente):
         # Filtra os agentes da fila atual e ordena pelo total de protocolos
         agentes_fila = protocolos_por_agente[protocolos_por_agente['Fila'] == fila].sort_values(by='Protocolo (BD)')
         
+        # Pula filas sem agentes disponíveis
+        if agentes_fila.empty:
+            print(f"⚠️ Fila '{fila}' sem agentes disponíveis — protocolos não atribuídos.")
+            continue
+        
         # Dicionário para rastrear os estabelecimentos já atendidos
         estabelecimentos_atendidos = {}
         
@@ -1047,6 +1054,9 @@ def distribuir_protocolos(df4, protocolos_por_agente):
                 
                 # Reordena os agentes após a atualização
                 agentes_fila = protocolos_por_agente[protocolos_por_agente['Fila'] == fila].sort_values(by='Protocolo (BD)')
+            else:
+                # Atribui o mesmo agente para protocolos do mesmo estabelecimento
+                df4.at[index, 'Nome'] = estabelecimentos_atendidos[estabelecimento]
 
     return df4
 

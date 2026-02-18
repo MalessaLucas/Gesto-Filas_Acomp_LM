@@ -1,64 +1,55 @@
-import time
-import os
-from watchdog.observers import Observer
-from watchdog.events import FileSystemEventHandler
+"""
+Atualizador — Gestor de Filas de Acompanhamento LM
+===================================================
+Executa o notebook Jupyter para atualizar os CSVs consumidos pelo Power BI.
+Chamado pelo Task Scheduler de hora em hora (08h–18h).
+
+Substituiu o antigo watchdog (obsoleto) por execução direta via nbconvert.
+"""
+
 import subprocess
+import sys
+import os
+from datetime import datetime
 
-class Watcher:
-    def __init__(self, csv_file, notebook_file):
-        self.csv_file = csv_file
-        self.notebook_file = notebook_file
-        self.observer = Observer()
 
-    def run(self):
-        event_handler = Handler(self.notebook_file)
-        self.observer.schedule(event_handler, os.path.dirname(self.csv_file), recursive=False)
-        self.observer.start()
-        try:
-            while True:
-                time.sleep(1)
-        except KeyboardInterrupt:
-            self.observer.stop()
-        self.observer.join()
+def executar_notebook():
+    """Executa o notebook .ipynb in-place via nbconvert."""
+    project_dir = os.path.dirname(os.path.abspath(__file__))
+    notebook = os.path.join(project_dir, 'gestor_filas_acompanhamento_LM.ipynb')
 
-class Handler(FileSystemEventHandler):
-    def __init__(self, notebook_file):
-        self.notebook_file = notebook_file
+    if not os.path.isfile(notebook):
+        print(f"[ERRO] Notebook não encontrado: {notebook}")
+        sys.exit(1)
 
-    def on_modified(self, event):
-        if event.src_path.endswith('.csv'):
-            print(f'{event.src_path} foi modificado. Executando o notebook...')
-            subprocess.run(['jupyter', 'nbconvert', '--to', 'notebook', '--execute', self.notebook_file])
+    print(f"[{datetime.now():%Y-%m-%d %H:%M:%S}] Iniciando execução do notebook...")
+    print(f"  Notebook : {notebook}")
+    print(f"  Python   : {sys.executable}")
 
-def buscar_relatorio_acompanhamento():
-    """Busca relatorioAcompanhamento.csv em todas as subpastas do OneDrive."""
-    user_profile = os.environ.get('USERPROFILE', os.path.expanduser('~'))
-    onedrive_dir = os.path.join(user_profile, 'OneDrive - EDENRED')
-    
-    if not os.path.isdir(onedrive_dir):
-        return None
-    
-    for pasta in os.listdir(onedrive_dir):
-        caminho = os.path.join(onedrive_dir, pasta, 'relatorioAcompanhamento.csv')
-        if os.path.isfile(caminho):
-            return caminho
-    return None
+    result = subprocess.run(
+        [
+            sys.executable, '-m', 'nbconvert',
+            '--to', 'notebook',
+            '--execute',
+            '--inplace',
+            '--ExecutePreprocessor.timeout=600',
+            notebook,
+        ],
+        cwd=project_dir,
+        capture_output=True,
+        text=True,
+    )
+
+    if result.returncode == 0:
+        print(f"[{datetime.now():%Y-%m-%d %H:%M:%S}] Notebook executado com sucesso.")
+    else:
+        print(f"[ERRO] Falha ao executar notebook (código {result.returncode}):")
+        if result.stdout:
+            print(result.stdout)
+        if result.stderr:
+            print(result.stderr)
+        sys.exit(1)
+
 
 if __name__ == '__main__':
-    user_profile = os.environ.get('USERPROFILE', os.path.expanduser('~'))
-    
-    csv_file = buscar_relatorio_acompanhamento()
-    notebook_file = os.path.join(
-        user_profile,
-        'OneDrive - EDENRED',
-        'Gestor de Filas Acompanhamento LM',
-        'gestor_filas_acompanhamento_LM.ipynb'
-    )
-    
-    if csv_file is None:
-        print("ERRO: relatorioAcompanhamento.csv não encontrado em nenhuma subpasta do OneDrive - EDENRED.")
-        print("Verifique se a pasta do SharePoint está sincronizada.")
-    else:
-        print(f"Monitorando: {csv_file}")
-        watcher = Watcher(csv_file, notebook_file)
-        watcher.run()
+    executar_notebook()

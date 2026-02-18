@@ -1,11 +1,11 @@
 # Build artifacts
 build/
 dist/
-*.spec
 __pycache__/
 *.pyc
+*.spec
 
-# Executáveis compilados
+# Executáveis compilados (obsoleto — agora usa nbconvert)
 *.exe
 
 # Virtual environment
