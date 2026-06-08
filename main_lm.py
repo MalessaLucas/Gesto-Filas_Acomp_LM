@@ -72,28 +72,7 @@ contagem_atualizacoes_dia
 
 # %%
 # Função para buscar relatorioAcompanhamento.csv automaticamente no OneDrive
-def buscar_relatorio_acompanhamento():
-    user_profile = os.environ.get('USERPROFILE', os.path.expanduser('~'))
-    onedrive_dir = os.path.join(user_profile, 'OneDrive - EDENRED')
-    
-    if not os.path.isdir(onedrive_dir):
-        raise FileNotFoundError(f"Pasta OneDrive não encontrada: {onedrive_dir}")
-    
-    # Busca o arquivo em todas as subpastas do OneDrive (1 nível)
-    for pasta in os.listdir(onedrive_dir):
-        caminho = os.path.join(onedrive_dir, pasta, 'relatorioAcompanhamento.csv')
-        if os.path.isfile(caminho):
-            print(f"Arquivo encontrado em: {caminho}")
-            return caminho
-    
-    raise FileNotFoundError(
-        f"relatorioAcompanhamento.csv não encontrado em nenhuma subpasta de: {onedrive_dir}\n"
-        f"Verifique se a pasta do OneDrive/SharePoint com os dados de acompanhamento está sincronizada."
-    )
-
-caminho_acompanhamento = buscar_relatorio_acompanhamento()
-df_acompanhamento = pd.read_csv(caminho_acompanhamento, encoding='ISO-8859-1', sep=';')
-
+df_acompanhamento = pd.read_csv('../Dados Acompanhamento/relatorioAcompanhamento.csv', encoding='ISO-8859-1', sep=';')#, on_bad_lines='skip')
 df_acompanhamento.info()
 
 # %% [markdown]
@@ -852,8 +831,11 @@ df = df[
     # Fila RECALL
     (df['Fila'] == 'RECALL') |
 
-    #Filtro de BRF, Preventiva e Imobilizado há 4 horas ou mais
-    ((df['Informação Adicional 2'] == 'BRF') & (df['tipo_solicitacao'] == 'Preventiva') & ((df['SLA Diagnóstico'] + df['SLA Execução']) > 4))
+    # Filtro de BRF, Preventiva e Imobilizado há 4 horas ou mais
+    ((df['Informação Adicional 2'] == 'BRF') & (df['tipo_solicitacao'] == 'Preventiva') & ((df['SLA Diagnóstico'] + df['SLA Execução']) > 4)) |
+
+    # Garantir que acompanhamentos manuais importantes apareçam independentemente do SLA
+    (df['Status Próximo Acompanhamento'].isin(['Acompanhar no turno', 'Acompanhar no próximo turno']))
 ]
 
 # df_teste = df
@@ -863,14 +845,19 @@ df = df[
 # #### Filtro acompanhamento amanhã ou depois
 
 # %%
-# Removendo casos onde o próximo acompanhamento é depois do dia atual
+# Removendo casos onde o próximo acompanhamento ainda não chegou (está no futuro)
 
-# Definindo 'amanha' como 00:00 do dia seguinte
-amanha = (datetime.now() + timedelta(days=1)).replace(hour=0, minute=0, second=0, microsecond=0)
-# Filtrando os casos onde o próximo acompanhamento é maior ou igual a 'amanha'
-acomp_amanha = df[df['Próximo Acompanhamento'] >= amanha]
-# Removendo os protocolos que estão em 'acomp_amanha'
-df = df[~df['Protocolo (BD)'].isin(acomp_amanha['Protocolo (BD)'])]
+# Filtrando os casos onde o próximo acompanhamento é posterior à data de hoje
+acomp_futuro = df[df['Próximo Acompanhamento'].dt.date > hora_atual.date()]
+# Removendo os protocolos cujo próximo acompanhamento ainda não chegou
+df = df[~df['Protocolo (BD)'].isin(acomp_futuro['Protocolo (BD)'])]
+
+# Filtrando os casos onde a Data Agendada está no futuro E não possuem retorno manual (Sem Acompanhamento)
+agendamento_futuro = df[
+    (pd.to_datetime(df['Data Agendada'], errors='coerce').dt.date > hora_atual.date()) &
+    (df['Status Próximo Acompanhamento'] == 'Sem Acompanhamento')
+]
+df = df[~df['Protocolo (BD)'].isin(agendamento_futuro['Protocolo (BD)'])]
 
 df
 
