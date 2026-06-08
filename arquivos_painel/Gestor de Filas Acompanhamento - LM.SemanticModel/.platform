@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Gestor de Filas Acompanhamento - LM"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "fa58eb3b-d333-4898-9595-648c7c38a997"
+  }
+}

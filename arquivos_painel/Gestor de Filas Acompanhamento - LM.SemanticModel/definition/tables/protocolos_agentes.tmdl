@@ -1,0 +1,478 @@
+table protocolos_agentes
+	lineageTag: 37c142b0-f981-49c5-ae82-8a5941a6aa2d
+
+	column 'Protocolo (BD)'
+		dataType: string
+		lineageTag: d859d401-24bc-4b85-83f6-af25f8cc8b4f
+		summarizeBy: none
+		sourceColumn: Protocolo (BD)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Número OS'
+		dataType: string
+		lineageTag: 39690acb-af96-47d5-a6da-9f3c17a682f7
+		summarizeBy: none
+		sourceColumn: Número OS
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Informação Adicional 2'
+		dataType: string
+		lineageTag: ff1f7df7-fe7f-40f1-a099-86c3e405480a
+		summarizeBy: none
+		sourceColumn: Informação Adicional 2
+
+		annotation SummarizationSetBy = Automatic
+
+	column Placa
+		dataType: string
+		lineageTag: e5f04b7b-c1b9-4d11-a89a-6eb7a004795c
+		summarizeBy: none
+		sourceColumn: Placa
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Código Cliente'
+		dataType: string
+		lineageTag: a1ba03e2-877a-48ce-afd4-94be5fdc620b
+		summarizeBy: none
+		sourceColumn: Código Cliente
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nome do Cliente'
+		dataType: string
+		lineageTag: 0ba0a9b7-e593-4f6f-ad0c-81e541421843
+		summarizeBy: none
+		sourceColumn: Nome do Cliente
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Situação de Disponibilidade Protocolo'
+		dataType: string
+		lineageTag: f8c1b852-30df-47a5-864c-a6e872b74222
+		summarizeBy: none
+		sourceColumn: Situação de Disponibilidade Protocolo
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dias Indisponível'
+		dataType: int64
+		formatString: 0
+		lineageTag: abe373a5-dab6-4847-a262-129e0c01049f
+		summarizeBy: sum
+		sourceColumn: Dias Indisponível
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Código Estabelecimento'
+		dataType: string
+		lineageTag: deeaf5cd-f2ff-4bd8-bc22-56914009a9ce
+		summarizeBy: none
+		sourceColumn: Código Estabelecimento
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nome Estabelecimento'
+		dataType: string
+		lineageTag: 21c8da1f-e9d2-4580-9854-7601ad714076
+		summarizeBy: none
+		sourceColumn: Nome Estabelecimento
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cidade
+		dataType: string
+		lineageTag: 40db274d-6f55-45ac-aaa3-a30ea724ac54
+		summarizeBy: none
+		sourceColumn: Cidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column UF
+		dataType: string
+		lineageTag: c928e1f4-75eb-4122-9a15-10c274b858c6
+		summarizeBy: none
+		sourceColumn: UF
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tipo de Manutenção'
+		dataType: string
+		lineageTag: 6055847c-1475-443b-8903-ae4210b41ffc
+		summarizeBy: none
+		sourceColumn: Tipo de Manutenção
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data Agendada'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 7da90550-8048-4560-94f9-09229c3874f6
+		summarizeBy: none
+		sourceColumn: Data Agendada
+
+		variation Variation
+			isDefault
+			relationship: d4cf14e9-65aa-4fa1-add2-cb9d50feab7d
+			defaultHierarchy: LocalDateTable_44b02772-286f-4c33-8b4e-83096a0ef3b1.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data da Parada'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 3806fde4-fcf6-4a9c-a973-b19c5e4cf68c
+		summarizeBy: none
+		sourceColumn: Data da Parada
+
+		variation Variation
+			isDefault
+			relationship: 209193c1-a719-4613-9072-3a28d3d09bc6
+			defaultHierarchy: LocalDateTable_2c7da030-62b2-4231-8b59-ee6956435317.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data Primeiro Envio da OS'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: fe728b84-cb38-4817-a729-e34618079d6a
+		summarizeBy: none
+		sourceColumn: Data Primeiro Envio da OS
+
+		variation Variation
+			isDefault
+			relationship: 484e7ab2-c1e9-4a1b-a05b-a3cf29bfd7fb
+			defaultHierarchy: LocalDateTable_211303c8-cd10-4e19-b3b0-a1412e337ef2.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data Aprovação da OS'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 8a6c08e7-6f4a-42fa-91c9-2e154efa6911
+		summarizeBy: none
+		sourceColumn: Data Aprovação da OS
+
+		variation Variation
+			isDefault
+			relationship: c2a50dbd-2e83-41bb-92e5-7c3186e17498
+			defaultHierarchy: LocalDateTable_7cf9b538-9c60-4a21-980b-f426df3aab50.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status do Protocolo'
+		dataType: string
+		lineageTag: bf49a6f0-f367-4888-8899-1ad1c36ce43c
+		summarizeBy: none
+		sourceColumn: Status do Protocolo
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Próximo Acompanhamento'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: b55b745d-8184-419c-9fed-9414699f383e
+		summarizeBy: none
+		sourceColumn: Próximo Acompanhamento
+
+		variation Variation
+			isDefault
+			relationship: 9308eff5-2e87-4651-9ed5-aec9040e4e90
+			defaultHierarchy: LocalDateTable_1ab25643-1044-42d3-9669-8a75fd73b64f.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Valor OS'
+		dataType: decimal
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		lineageTag: 9ef57c72-7a76-454f-85bc-f70be289b057
+		summarizeBy: sum
+		sourceColumn: Valor OS
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	column Acompanhamentos
+		dataType: string
+		lineageTag: e9f42fb7-197c-497e-9891-66be40f08a3d
+		summarizeBy: none
+		sourceColumn: Acompanhamentos
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status OS'
+		dataType: string
+		lineageTag: e3080cb7-43b5-428f-9828-50c77e592f61
+		summarizeBy: none
+		sourceColumn: Status OS
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fila
+		dataType: string
+		lineageTag: 1cc01b1f-9e26-4eb3-8b88-3e6eaf61864d
+		summarizeBy: none
+		sourceColumn: Fila
+
+		annotation SummarizationSetBy = Automatic
+
+	column MaintenanceModelFamily
+		dataType: string
+		lineageTag: 06fca0ee-8940-4d51-be08-18b115044ab7
+		summarizeBy: none
+		sourceColumn: MaintenanceModelFamily
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sublocado
+		dataType: string
+		lineageTag: 74176d65-8d85-45b1-9f4d-bc5f950fbed8
+		summarizeBy: none
+		sourceColumn: Sublocado
+
+		annotation SummarizationSetBy = Automatic
+
+	column familia_veiculo
+		dataType: string
+		lineageTag: 84949e1a-5a9d-4dc7-8e6a-72bd4df84250
+		summarizeBy: none
+		sourceColumn: familia_veiculo
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Etapa Atual'
+		dataType: string
+		lineageTag: 24d41841-8c58-4c04-a378-53de7d272815
+		summarizeBy: none
+		sourceColumn: Etapa Atual
+		sortByColumn: '_Indice Etapa Atual'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'SLA No Show'
+		dataType: double
+		lineageTag: b1eaa822-07c5-4a36-a1fd-f0ab3c12d76e
+		summarizeBy: sum
+		sourceColumn: SLA No Show
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'SLA Diagnóstico'
+		dataType: double
+		lineageTag: 0dbe8d8e-50a8-4fd9-b799-b361e194b405
+		summarizeBy: sum
+		sourceColumn: SLA Diagnóstico
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'SLA Execução'
+		dataType: double
+		lineageTag: 2460604c-71b5-4f1b-b0bc-f12be948e545
+		summarizeBy: sum
+		sourceColumn: SLA Execução
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column tipo_solicitacao
+		dataType: string
+		lineageTag: 6df11774-c21e-4790-8659-6ed8d5df402f
+		summarizeBy: none
+		sourceColumn: tipo_solicitacao
+
+		annotation SummarizationSetBy = Automatic
+
+	column classificacao_monta
+		dataType: string
+		lineageTag: 4a3bb2cf-b971-47f1-9ebf-8de55aef0086
+		summarizeBy: none
+		sourceColumn: classificacao_monta
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Prazo No Show'
+		dataType: double
+		lineageTag: 594df6e5-fbf3-4ed5-8834-92310d3b149b
+		summarizeBy: sum
+		sourceColumn: Prazo No Show
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Prazo Diagnóstico'
+		dataType: double
+		lineageTag: b77f0927-ca6b-4d57-8e2a-a5f078b40a62
+		summarizeBy: sum
+		sourceColumn: Prazo Diagnóstico
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Prazo Execução Tempo Padrão Célula Técnica'
+		dataType: double
+		lineageTag: d6367e83-089b-4ea7-8d06-c12bdc7506c4
+		summarizeBy: sum
+		sourceColumn: Prazo Execução Tempo Padrão Célula Técnica
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Prazo Real Execução'
+		dataType: double
+		lineageTag: 4a6103ab-e266-4a1e-a92e-f993f77291d0
+		summarizeBy: sum
+		sourceColumn: Prazo Real Execução
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Nome
+		dataType: string
+		lineageTag: dbbb87cd-b769-4591-b0ee-a83545812af1
+		summarizeBy: none
+		sourceColumn: Nome
+
+		annotation SummarizationSetBy = Automatic
+
+	column chave_nome_fila
+		dataType: string
+		lineageTag: c134cffb-01be-49ec-af26-3222b5082cc2
+		summarizeBy: none
+		sourceColumn: chave_nome_fila
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Último Acompanhamento'
+		dataType: string
+		lineageTag: 23345cc2-b82e-4193-b3c9-a12f03e1c994
+		summarizeBy: none
+		sourceColumn: Último Acompanhamento
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data Último Acompanhamento'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: f4aacfa9-bdca-44ed-8d92-dea9a1a399e3
+		summarizeBy: none
+		sourceColumn: Data Último Acompanhamento
+
+		variation Variation
+			isDefault
+			relationship: a8bad613-0d4e-4cf3-824f-291c6e5af012
+			defaultHierarchy: LocalDateTable_2e19cde5-1c96-4183-9616-60cbaa3c62d5.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column '_Tempo na etapa atual horas' =
+			
+			SWITCH(
+			    TRUE(),
+			    protocolos_agentes[Etapa Atual] = "Diagnóstico", protocolos_agentes[SLA Diagnóstico],
+			    protocolos_agentes[Etapa Atual] = "Execução do serviço", protocolos_agentes[SLA Execução],
+			    protocolos_agentes[Etapa Atual] = "No Show", protocolos_agentes[SLA No Show]
+			)
+		formatString: 0.0
+		lineageTag: 990db2fe-900a-44bb-a9e9-73ef2ca08d12
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column '_Dias sem acompanhamento' =
+			
+			IF(protocolos_agentes[Total de Acompanhamentos] >= 1, DATEDIFF(protocolos_agentes[Data Último Acompanhamento],TODAY(),DAY),BLANK())
+		formatString: 0
+		lineageTag: 33ab6e3d-1482-415b-9999-5216879379a2
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column '_Indice Etapa Atual'
+		dataType: double
+		formatString: 0
+		lineageTag: 114f130e-54ca-4c98-b4e5-e8065fc8aa20
+		summarizeBy: sum
+		sourceColumn: _Indice Etapa Atual
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tipo de Frota'
+		dataType: string
+		lineageTag: 7c6c5180-07a5-4a66-9782-2453a8726556
+		summarizeBy: none
+		sourceColumn: Tipo de Frota
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Total de Acompanhamentos'
+		dataType: int64
+		formatString: 0
+		lineageTag: b392790c-5084-4183-ae2f-081b95410e0c
+		summarizeBy: sum
+		sourceColumn: Total de Acompanhamentos
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status Próximo Acompanhamento'
+		dataType: string
+		lineageTag: aca41f2c-f327-49e3-9736-8a50969a0444
+		summarizeBy: none
+		sourceColumn: Status Próximo Acompanhamento
+
+		annotation SummarizationSetBy = Automatic
+
+	partition protocolos_agentes = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(Web.Contents("https://edenred-my.sharepoint.com/personal/lucas_malessa_edenred_com/Documents/Gestor%20de%20Filas%20Acompanhamento%20LM/arquivos_painel/protocolos_agente.csv"),[Delimiter=";", Columns=40, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Texto Extraído Antes do Delimitador" = Table.TransformColumns(#"Cabeçalhos Promovidos", {{"Número OS", each Text.BeforeDelimiter(_, "."), type text}}),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Texto Extraído Antes do Delimitador",{{"Dias Indisponível", Int64.Type}}),
+				    #"Texto Extraído Antes do Delimitador1" = Table.TransformColumns(#"Tipo Alterado", {{"Código Estabelecimento", each Text.BeforeDelimiter(_, "."), type text}}),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Texto Extraído Antes do Delimitador1",{{"Data Agendada", type datetime}, {"Data da Parada", type datetime}, {"Data Primeiro Envio da OS", type datetime}, {"Data Aprovação da OS", type datetime}, {"Próximo Acompanhamento", type datetime}}),
+				    #"Valor Substituído" = Table.ReplaceValue(#"Tipo Alterado1",".",",",Replacer.ReplaceText,{"Valor OS"}),
+				    #"Tipo Alterado2" = Table.TransformColumnTypes(#"Valor Substituído",{{"Valor OS", Currency.Type}}),
+				    #"Valor Substituído1" = Table.ReplaceValue(#"Tipo Alterado2",".",",",Replacer.ReplaceText,{"SLA No Show", "SLA Diagnóstico", "SLA Execução", "Prazo Execução Tempo Padrão Célula Técnica", "Prazo Real Execução"}),
+				    #"Tipo Alterado3" = Table.TransformColumnTypes(#"Valor Substituído1",{{"SLA No Show", type number}, {"SLA Diagnóstico", type number}, {"SLA Execução", type number}, {"Prazo No Show", type number}, {"Prazo Diagnóstico", type number}, {"Prazo Execução Tempo Padrão Célula Técnica", type number}, {"Prazo Real Execução", type number}}),
+				    #"Texto Aparado" = Table.TransformColumns(#"Tipo Alterado3",{{"Nome", Text.Trim, type text}}),
+				    #"Texto Limpo" = Table.TransformColumns(#"Texto Aparado",{{"Nome", Text.Clean, type text}}),
+				    #"Personalização Adicionada" = Table.AddColumn(#"Texto Limpo", "chave_nome_fila", each [Nome] &"_"& [Fila]),
+				    #"Tipo Alterado4" = Table.TransformColumnTypes(#"Personalização Adicionada",{{"chave_nome_fila", type text}}),
+				    #"Coluna Duplicada" = Table.DuplicateColumn(#"Tipo Alterado4", "Acompanhamentos", "Acompanhamentos - Copiar"),
+				    #"Texto Extraído Antes do Delimitador2" = Table.TransformColumns(#"Coluna Duplicada", {{"Acompanhamentos - Copiar", each Text.BeforeDelimiter(_, "][ Data Cadastro: "), type text}}),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Texto Extraído Antes do Delimitador2",{{"Acompanhamentos - Copiar", "Último Acompanhamento"}}),
+				    #"Coluna Duplicada1" = Table.DuplicateColumn(#"Colunas Renomeadas", "Último Acompanhamento", "Último Acompanhamento - Copiar"),
+				    #"Texto Extraído Antes do Delimitador3" = Table.TransformColumns(#"Coluna Duplicada1", {{"Último Acompanhamento - Copiar", each Text.BeforeDelimiter(_, ", Usuário:"), type text}}),
+				    #"Texto Extraído Após o Delimitador" = Table.TransformColumns(#"Texto Extraído Antes do Delimitador3", {{"Último Acompanhamento - Copiar", each Text.AfterDelimiter(_, "[ Data Cadastro:"), type text}}),
+				    #"Tipo Alterado5" = Table.TransformColumnTypes(#"Texto Extraído Após o Delimitador",{{"Último Acompanhamento - Copiar", type date}}),
+				    #"Colunas Renomeadas1" = Table.RenameColumns(#"Tipo Alterado5",{{"Último Acompanhamento - Copiar", "Data Último Acompanhamento"}}),
+				    #"Valor Substituído2" = Table.ReplaceValue(#"Colunas Renomeadas1","","NÃO",Replacer.ReplaceValue,{"Sublocado"}),
+				    #"Colocar Cada Palavra Em Maiúscula" = Table.TransformColumns(#"Valor Substituído2",{{"Sublocado", Text.Proper, type text}}),
+				    #"Coluna Condicional Adicionada" = Table.AddColumn(#"Colocar Cada Palavra Em Maiúscula", "Personalizar", each if [Etapa Atual] = "Execução do serviço" then 3 else if [Etapa Atual] = "Diagnóstico" then 2 else 1, type number),
+				    #"Colunas Renomeadas2" = Table.RenameColumns(#"Coluna Condicional Adicionada",{{"Personalizar", "_Indice Etapa Atual"}}),
+				    #"Texto Extraído Antes do Delimitador4" = Table.TransformColumns(#"Colunas Renomeadas2", {{"Total de Acompanhamentos", each Text.BeforeDelimiter(_, "."), type text}}),
+				    #"Tipo Alterado6" = Table.TransformColumnTypes(#"Texto Extraído Antes do Delimitador4",{{"Total de Acompanhamentos", Int64.Type}})
+				in
+				    #"Tipo Alterado6"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

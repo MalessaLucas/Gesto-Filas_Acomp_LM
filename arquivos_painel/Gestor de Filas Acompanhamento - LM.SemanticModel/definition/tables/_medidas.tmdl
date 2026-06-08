@@ -1,0 +1,65 @@
+table _medidas
+	lineageTag: 95e8e7eb-8b06-466b-b780-bff93a6df299
+
+	measure 'Total Protocolos' =
+			
+			DISTINCTCOUNT(protocolos_agentes[Protocolo (BD)])
+		formatString: 0
+		displayFolder: _Filas
+		lineageTag: 4f1b7443-e4ae-4719-b86f-2861dff3e843
+
+	measure 'Total Estabelecimentos' =
+			
+			DISTINCTCOUNT(protocolos_agentes[Código Estabelecimento])
+		formatString: 0
+		displayFolder: _Filas
+		lineageTag: cdde4da4-d442-4370-b516-359c945b4ed8
+
+	measure 'Total Placas' =
+			
+			DISTINCTCOUNT(protocolos_agentes[Placa])
+		formatString: 0
+		displayFolder: _Filas
+		lineageTag: 77015ede-d8f5-47d5-939b-933dc061031a
+
+	measure 'Mediana Tempo Etapa Atual' =
+			
+			CALCULATE(
+			    MEDIAN(protocolos_agentes[_Tempo na etapa atual horas]),
+			    FILTER(
+			        protocolos_agentes,
+			        protocolos_agentes[Fila] <> "RECALL"
+			    )
+			)
+		displayFolder: _Filas
+		lineageTag: d23236ea-16d1-4052-b112-dd4f3f255d21
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Geral Total Protocolos' =
+			
+			DISTINCTCOUNT(protocolos_geral[Protocolo (BD)])
+		formatString: 0
+		displayFolder: _Geral
+		lineageTag: 7b0ca9f4-a5e9-4c6d-8471-09c2440e7201
+
+	measure 'Geral Total Placas' =
+			
+			DISTINCTCOUNT(protocolos_geral[Placa])
+		formatString: 0
+		displayFolder: _Geral
+		lineageTag: 5e6bb78c-1dad-4be0-9d14-c7cd7e4d7d36
+
+	partition _medidas = m
+		mode: import
+		source =
+				let
+				    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Coluna 1" = _t]),
+				    #"Colunas Removidas" = Table.RemoveColumns(Fonte,{"Coluna 1"})
+				in
+				    #"Colunas Removidas"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

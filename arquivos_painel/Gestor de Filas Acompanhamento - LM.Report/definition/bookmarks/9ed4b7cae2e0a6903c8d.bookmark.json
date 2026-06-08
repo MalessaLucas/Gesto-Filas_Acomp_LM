@@ -1,0 +1,1199 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/1.4.0/schema.json",
+  "displayName": "1 - Exibido",
+  "name": "9ed4b7cae2e0a6903c8d",
+  "options": {
+    "targetVisualNames": [],
+    "suppressData": true
+  },
+  "explorationState": {
+    "version": "1.3",
+    "activeSection": "dde1aa070b866777c04e",
+    "filters": {
+      "byName": {
+        "ac909c1d35c03a10506a": {
+          "name": "ac909c1d35c03a10506a",
+          "type": "Categorical",
+          "filter": {
+            "Version": 2,
+            "From": [
+              {
+                "Name": "l",
+                "Entity": "lista_colaboradores",
+                "Type": 0
+              }
+            ],
+            "Where": [
+              {
+                "Condition": {
+                  "Not": {
+                    "Expression": {
+                      "In": {
+                        "Expressions": [
+                          {
+                            "Column": {
+                              "Expression": {
+                                "SourceRef": {
+                                  "Source": "l"
+                                }
+                              },
+                              "Property": "Nome"
+                            }
+                          }
+                        ],
+                        "Values": [
+                          [
+                            {
+                              "Literal": {
+                                "Value": "null"
+                              }
+                            }
+                          ]
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "lista_colaboradores"
+                }
+              },
+              "Property": "Nome"
+            }
+          },
+          "howCreated": 1
+        }
+      }
+    },
+    "sections": {
+      "dde1aa070b866777c04e": {
+        "visualContainers": {
+          "7d25dde0449d319470a2": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          },
+          "cc80cb4c04d39886d832": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "bce3630d0f26c1674a99",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_medidas"
+                        }
+                      },
+                      "Property": "Total Protocolos"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "a83e9b4c5fc043c74549",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "lista_colaboradores"
+                        }
+                      },
+                      "Property": "Fila"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "0c736e65f06cab49b2a5",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "lista_colaboradores"
+                        }
+                      },
+                      "Property": "Nome"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "6dda0eb7d0c78fe62f12",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_medidas"
+                        }
+                      },
+                      "Property": "Total Estabelecimentos"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "4f8799016b6af332f609",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_medidas"
+                        }
+                      },
+                      "Property": "Total Placas"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "5589021fd5b4e542adae",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "protocolos_agentes"
+                        }
+                      },
+                      "Property": "Nome Estabelecimento"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "0b2c9f5e7187134a08ff",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "protocolos_agentes"
+                        }
+                      },
+                      "Property": "Código Estabelecimento"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "pivotTable",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_medidas"
+                        }
+                      },
+                      "Property": "Total Protocolos"
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Rows": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "lista_colaboradores"
+                        }
+                      },
+                      "Property": "Fila"
+                    }
+                  },
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "lista_colaboradores"
+                        }
+                      },
+                      "Property": "Nome"
+                    }
+                  },
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "protocolos_agentes"
+                        }
+                      },
+                      "Property": "Nome Estabelecimento"
+                    }
+                  },
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "protocolos_agentes"
+                        }
+                      },
+                      "Property": "Código Estabelecimento"
+                    }
+                  }
+                ]
+              },
+              "expansionStates": [
+                {
+                  "roles": [
+                    "Rows"
+                  ],
+                  "levels": [
+                    {
+                      "queryRefs": [
+                        "lista_colaboradores.Fila"
+                      ],
+                      "identityKeys": [
+                        {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "lista_colaboradores"
+                              }
+                            },
+                            "Property": "Fila"
+                          }
+                        }
+                      ],
+                      "isPinned": true
+                    },
+                    {
+                      "queryRefs": [
+                        "lista_colaboradores.Nome"
+                      ],
+                      "identityKeys": [
+                        {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "lista_colaboradores"
+                              }
+                            },
+                            "Property": "Nome"
+                          }
+                        }
+                      ],
+                      "isPinned": true
+                    },
+                    {
+                      "queryRefs": [
+                        "protocolos_agentes.Nome Estabelecimento"
+                      ],
+                      "identityKeys": [
+                        {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "protocolos_agentes"
+                              }
+                            },
+                            "Property": "Nome Estabelecimento"
+                          }
+                        }
+                      ],
+                      "isPinned": true
+                    },
+                    {
+                      "queryRefs": [
+                        "protocolos_agentes.Código Estabelecimento"
+                      ],
+                      "isCollapsed": true,
+                      "isPinned": true
+                    }
+                  ],
+                  "root": {
+                    "identityValues": null
+                  }
+                }
+              ]
+            }
+          },
+          "6ad0b35fd0481d95abd0": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "49e5cb06315ddac7c32b",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "protocolos_agentes"
+                        }
+                      },
+                      "Property": "Data Agendada"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "844c969009c787f1a24f",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "protocolos_agentes"
+                        }
+                      },
+                      "Property": "Data Aprovação da OS"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "90655b61b95c03fac1c5",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "protocolos_agentes"
+                        }
+                      },
+                      "Property": "Data da Parada"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "558c3cca0a637b504e36",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "protocolos_agentes"
+                        }
+                      },
+                      "Property": "Data Primeiro Envio da OS"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "d686b76e423224a1c70c",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "protocolos_agentes"
+                        }
+                      },
+                      "Property": "Protocolo (BD)"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "b7d28ba15b43b48a6d1e",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "protocolos_agentes"
+                        }
+                      },
+                      "Property": "Número OS"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "5277cb71a990ea68a336",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "protocolos_agentes"
+                        }
+                      },
+                      "Property": "Etapa Atual"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "dc2c6764ed9b1052b6e5",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "protocolos_agentes"
+                        }
+                      },
+                      "Property": "Sublocado"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "969280e6fe8a7af7f152",
+                  "type": "Advanced",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "protocolos_agentes"
+                        }
+                      },
+                      "Property": "Dias Indisponível"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "effc6df962678e4548aa",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "protocolos_agentes"
+                        }
+                      },
+                      "Property": "Próximo Acompanhamento"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "3714ad7dda5aeb40464b",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "protocolos_agentes"
+                        }
+                      },
+                      "Property": "Data Último Acompanhamento"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "4eaeb279d91097214434",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "protocolos_agentes"
+                        }
+                      },
+                      "Property": "Último Acompanhamento"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "e9bed72cf3c85fc57add",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "protocolos_agentes"
+                        }
+                      },
+                      "Property": "Status do Protocolo"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "23c6d1bbd1e4b1e7da71",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "protocolos_agentes"
+                        }
+                      },
+                      "Property": "Nome"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "6808b043cf589232c690",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "protocolos_agentes"
+                        }
+                      },
+                      "Property": "Nome Estabelecimento"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "5802ed092d59cd385636",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "protocolos_agentes"
+                        }
+                      },
+                      "Property": "Código Estabelecimento"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "85885fb2c7fe1f2c552d",
+                  "type": "Advanced",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "protocolos_agentes"
+                        }
+                      },
+                      "Property": "Valor OS"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "8560b695f2bc9d1fd9c7",
+                  "type": "Advanced",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "protocolos_agentes"
+                        }
+                      },
+                      "Property": "_Tempo na etapa atual horas"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "f29399171b0123dab2a8",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "protocolos_agentes"
+                        }
+                      },
+                      "Property": "_Possui acompanhamento ?"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "801f526a4c790ee799b9",
+                  "type": "Advanced",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "protocolos_agentes"
+                        }
+                      },
+                      "Property": "_Dias sem acompanhamento"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "tableEx",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 1,
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "protocolos_agentes"
+                        }
+                      },
+                      "Property": "Data Último Acompanhamento"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "4d0244e44262e0ce0844": {
+            "singleVisual": {
+              "visualType": "image",
+              "objects": {},
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "f78bf4b616180c3d30c6": {
+            "singleVisual": {
+              "visualType": "image",
+              "objects": {}
+            }
+          },
+          "71d73a60b00d37cbb652": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "04a2fa626e3805c6750b": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "da4340ca1870c41f6f39",
+                  "type": "Advanced",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "protocolos_agentes"
+                        }
+                      },
+                      "Property": "_Dias sem acompanhamento"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Between'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "protocolos_agentes"
+                        }
+                      },
+                      "Property": "_Dias sem acompanhamento"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "a0119afe104b6bd90935": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "2ba9a222c25d6725af76",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "protocolos_agentes"
+                        }
+                      },
+                      "Property": "Sublocado"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "protocolos_agentes"
+                        }
+                      },
+                      "Property": "Sublocado"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "d4a17df728a07d9726ca": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "b563b56e0295e3a2f9d9",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "protocolos_agentes"
+                        }
+                      },
+                      "Property": "Etapa Atual"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "protocolos_agentes"
+                        }
+                      },
+                      "Property": "Etapa Atual"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "aa6dcc30c8805d94d800": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "81a5604fd770ff7ddc5a",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "protocolos_agentes"
+                        }
+                      },
+                      "Property": "Placa"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "protocolos_agentes"
+                        }
+                      },
+                      "Property": "Placa"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "a9166936beb2ba57a2c7": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "7680db37e1aa97da6b51",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "protocolos_agentes"
+                        }
+                      },
+                      "Property": "Nome Estabelecimento"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "e4bccb8a8555f24b06ad",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "protocolos_agentes"
+                        }
+                      },
+                      "Property": "Código Estabelecimento"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "protocolos_agentes"
+                        }
+                      },
+                      "Property": "Nome Estabelecimento"
+                    }
+                  }
+                ]
+              },
+              "expansionStates": [
+                {
+                  "roles": [
+                    "Values"
+                  ],
+                  "levels": [
+                    {
+                      "queryRefs": [
+                        "protocolos_agentes.Nome Estabelecimento"
+                      ],
+                      "isCollapsed": true,
+                      "identityKeys": [
+                        {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "protocolos_agentes"
+                              }
+                            },
+                            "Property": "Nome Estabelecimento"
+                          }
+                        }
+                      ],
+                      "isPinned": true
+                    },
+                    {
+                      "queryRefs": [
+                        "protocolos_agentes.Código Estabelecimento"
+                      ],
+                      "isCollapsed": true,
+                      "isPinned": true
+                    }
+                  ],
+                  "root": {
+                    "identityValues": null
+                  }
+                }
+              ]
+            }
+          },
+          "286d3471067e2872d380": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "e06be70c4050e6079c31",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "protocolos_agentes"
+                        }
+                      },
+                      "Property": "Informação Adicional 2"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "045d3a03c9ef6babe689",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "protocolos_agentes"
+                        }
+                      },
+                      "Property": "Fila"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "protocolos_agentes"
+                        }
+                      },
+                      "Property": "Fila"
+                    }
+                  }
+                ]
+              },
+              "expansionStates": [
+                {
+                  "roles": [
+                    "Values"
+                  ],
+                  "levels": [
+                    {
+                      "queryRefs": [
+                        "protocolos_agentes.Fila"
+                      ],
+                      "isCollapsed": true,
+                      "identityKeys": [
+                        {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "protocolos_agentes"
+                              }
+                            },
+                            "Property": "Fila"
+                          }
+                        }
+                      ],
+                      "isPinned": true
+                    },
+                    {
+                      "queryRefs": [
+                        "protocolos_agentes.Informação Adicional 2"
+                      ],
+                      "isCollapsed": true,
+                      "isPinned": true
+                    }
+                  ],
+                  "root": {
+                    "identityValues": null
+                  }
+                }
+              ]
+            }
+          },
+          "529c71244a6d14eead1c": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "719551b53a1afadbe130",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "lista_colaboradores"
+                        }
+                      },
+                      "Property": "Nome"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "lista_colaboradores"
+                        }
+                      },
+                      "Property": "Nome"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "7c2e343ab689e0cb649d": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          }
+        },
+        "visualContainerGroups": {
+          "19ca3f19c2640702cd9e": {
+            "isHidden": false
+          }
+        }
+      }
+    },
+    "objects": {
+      "merge": {
+        "outspacePane": [
+          {
+            "properties": {
+              "expanded": {
+                "expr": {
+                  "Literal": {
+                    "Value": "false"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

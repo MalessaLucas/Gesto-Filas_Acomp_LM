@@ -1,0 +1,87 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 241.69410123439718,
+            "y": 253.0427424323027
+          },
+          "nodeIndex": "lista_colaboradores",
+          "nodeLineageTag": "ead14a5d-293b-4347-b66d-883c298aeea3",
+          "size": {
+            "height": 358.92165144710469,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 1147.7055715482843,
+            "y": 0
+          },
+          "nodeIndex": "protocolos_geral",
+          "nodeLineageTag": "7da1fd1c-18f1-40eb-8e42-316a47e5e2cd",
+          "size": {
+            "height": 300,
+            "width": 382.33540073617746
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 651.00646079152352,
+            "y": 44.900530263268791
+          },
+          "nodeIndex": "_medidas",
+          "nodeLineageTag": "95e8e7eb-8b06-466b-b780-bff93a6df299",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 612.28882133988645,
+            "y": 210.9708948826727
+          },
+          "nodeIndex": "protocolos_agentes",
+          "nodeLineageTag": "37c142b0-f981-49c5-ae82-8a5941a6aa2d",
+          "size": {
+            "height": 430.88417712015655,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 1235.7530850477531,
+            "y": 414.46656088049576
+          },
+          "nodeIndex": "acesso_filas",
+          "nodeLineageTag": "3ef828b0-4e17-4df6-a3d2-5bbd61a83f97",
+          "size": {
+            "height": 233.02353821723977,
+            "width": 234
+          },
+          "zIndex": 5
+        }
+      ],
+      "name": "Todas as tabelas",
+      "zoomValue": 80.223600980893266,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Todas as tabelas",
+  "defaultDiagram": "Todas as tabelas"
+}

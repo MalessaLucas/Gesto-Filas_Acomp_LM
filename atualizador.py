@@ -10,8 +10,17 @@ Substituiu o antigo watchdog (obsoleto) por execução direta via nbconvert.
 import subprocess
 import sys
 import os
+import logging
 from datetime import datetime
 
+# Configuração de Logger para ambiente Headless (Evita o erro de sys.stdout is None no pythonw)
+log_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'execucao_shadow.log')
+logging.basicConfig(
+    filename=log_path,
+    level=logging.INFO,
+    format='%(asctime)s [%(levelname)s] %(message)s',
+    datefmt='%Y-%m-%d %H:%M:%S'
+)
 
 def executar_notebook():
     """Executa o notebook .ipynb in-place via nbconvert."""
@@ -19,37 +28,41 @@ def executar_notebook():
     notebook = os.path.join(project_dir, 'gestor_filas_acompanhamento_LM.ipynb')
 
     if not os.path.isfile(notebook):
-        print(f"[ERRO] Notebook não encontrado: {notebook}")
+        logging.error(f"Notebook não encontrado: {notebook}")
         sys.exit(1)
 
-    print(f"[{datetime.now():%Y-%m-%d %H:%M:%S}] Iniciando execução do notebook...")
-    print(f"  Notebook : {notebook}")
-    print(f"  Python   : {sys.executable}")
+    logging.info("Iniciando execução do notebook (Shadow Mode)...")
+    logging.info(f" Notebook : {notebook}")
+    logging.info(f" Python   : {sys.executable}")
 
-    result = subprocess.run(
-        [
-            sys.executable, '-m', 'nbconvert',
-            '--to', 'notebook',
-            '--execute',
-            '--inplace',
-            '--ExecutePreprocessor.timeout=600',
-            notebook,
-        ],
-        cwd=project_dir,
-        capture_output=True,
-        text=True,
-    )
+    try:
+        result = subprocess.run(
+            [
+                sys.executable, '-m', 'nbconvert',
+                '--to', 'notebook',
+                '--execute',
+                '--inplace',
+                '--ExecutePreprocessor.timeout=600',
+                notebook,
+            ],
+            cwd=project_dir,
+            capture_output=True,
+            text=True,
+        )
 
-    if result.returncode == 0:
-        print(f"[{datetime.now():%Y-%m-%d %H:%M:%S}] Notebook executado com sucesso.")
-    else:
-        print(f"[ERRO] Falha ao executar notebook (código {result.returncode}):")
-        if result.stdout:
-            print(result.stdout)
-        if result.stderr:
-            print(result.stderr)
+        if result.returncode == 0:
+            logging.info("Notebook executado com sucesso.")
+        else:
+            logging.error(f"Falha ao executar notebook (código {result.returncode})")
+            if result.stdout:
+                logging.error(f"STDOUT: {result.stdout.strip()}")
+            if result.stderr:
+                logging.error(f"STDERR: {result.stderr.strip()}")
+            sys.exit(1)
+            
+    except Exception as e:
+        logging.exception("Erro crítico ao tentar rodar em background:")
         sys.exit(1)
-
 
 if __name__ == '__main__':
     executar_notebook()

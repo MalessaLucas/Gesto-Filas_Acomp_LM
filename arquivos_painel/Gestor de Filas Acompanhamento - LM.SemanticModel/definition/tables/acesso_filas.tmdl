@@ -1,0 +1,46 @@
+table acesso_filas
+	lineageTag: 3ef828b0-4e17-4df6-a3d2-5bbd61a83f97
+
+	column Nome
+		dataType: string
+		lineageTag: 9a1cf63e-1c91-449b-9f31-91ce11cf11f4
+		summarizeBy: none
+		sourceColumn: Nome
+
+		annotation SummarizationSetBy = Automatic
+
+	column E-mail
+		dataType: string
+		lineageTag: 86878736-62a2-4ffc-b22c-b07334593320
+		summarizeBy: none
+		sourceColumn: E-mail
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fila
+		dataType: string
+		lineageTag: 28d5b306-9c77-4288-9edd-87d6a4afeac9
+		summarizeBy: none
+		sourceColumn: Fila
+
+		annotation SummarizationSetBy = Automatic
+
+	partition acesso_filas = m
+		mode: import
+		source =
+				let
+				    Fonte = Excel.Workbook(Web.Contents("https://edenred-my.sharepoint.com/personal/lucas_malessa_edenred_com/Documents/Gestor%20de%20Filas%20Acompanhamento%20LM/arquivos_gestao/agentes_acompanhamento.xlsx"), null, true),
+				    acesso_filas_Sheet = Fonte{[Item="acesso_filas",Kind="Sheet"]}[Data],
+				    #"Colunas Removidas" = Table.RemoveColumns(acesso_filas_Sheet,{"Column4"}),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(#"Colunas Removidas", [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"Nome", type text}, {"E-mail", type text}, {"Fila", type text}}),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Tipo Alterado", each ([Nome] <> null)),
+				    #"Texto Aparado" = Table.TransformColumns(#"Linhas Filtradas",{{"Nome", Text.Trim, type text}, {"E-mail", Text.Trim, type text}}),
+				    #"Texto Limpo" = Table.TransformColumns(#"Texto Aparado",{{"Nome", Text.Clean, type text}, {"E-mail", Text.Clean, type text}})
+				in
+				    #"Texto Limpo"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

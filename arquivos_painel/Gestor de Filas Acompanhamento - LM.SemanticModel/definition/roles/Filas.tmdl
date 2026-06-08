@@ -1,0 +1,9 @@
+role Filas
+	modelPermission: read
+
+	tablePermission acesso_filas = acesso_filas[E-mail] == USERNAME()
+
+	tablePermission lista_colaboradores
+
+	annotation PBI_Id = 274c17810c724e28abe4a874b65b5031
+

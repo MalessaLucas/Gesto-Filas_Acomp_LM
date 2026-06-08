@@ -1,0 +1,388 @@
+table protocolos_geral
+	lineageTag: 7da1fd1c-18f1-40eb-8e42-316a47e5e2cd
+
+	column 'Protocolo (BD)'
+		dataType: string
+		lineageTag: a088a63c-decf-45a1-8338-88708779b9c7
+		summarizeBy: none
+		sourceColumn: Protocolo (BD)
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Protocolo Vinculado Pai'
+		dataType: string
+		lineageTag: cec416c5-a7da-45c5-8fb4-984e73c12655
+		summarizeBy: none
+		sourceColumn: Protocolo Vinculado Pai
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Placa
+		dataType: string
+		lineageTag: a3d1ac30-ceb0-4d80-b149-b09885f1bb65
+		summarizeBy: none
+		sourceColumn: Placa
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Código Cliente'
+		dataType: string
+		lineageTag: 3c500907-ad34-4054-8212-96f78e349af0
+		summarizeBy: none
+		sourceColumn: Código Cliente
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nome do Cliente'
+		dataType: string
+		lineageTag: c073d9e6-5c89-4e99-b1bf-2806d858c16b
+		summarizeBy: none
+		sourceColumn: Nome do Cliente
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Situação de Disponibilidade Protocolo'
+		dataType: string
+		lineageTag: 51d4b2da-433e-4dba-a7db-e8e217514803
+		summarizeBy: none
+		sourceColumn: Situação de Disponibilidade Protocolo
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dias Indisponível'
+		dataType: int64
+		formatString: 0
+		lineageTag: db7461bd-12c8-41e1-aa38-903840cc6441
+		summarizeBy: sum
+		sourceColumn: Dias Indisponível
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data da Parada'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 537d2c84-32ae-4b97-9092-f4396f12fa28
+		summarizeBy: none
+		sourceColumn: Data da Parada
+
+		variation Variation
+			isDefault
+			relationship: 450b2e90-55af-477a-88b1-4fd686d775d7
+			defaultHierarchy: LocalDateTable_3b3a09a9-c5aa-4369-937e-ffcebbb6515b.'Hierarquia de datas'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Considerar na Disponibilidade?'
+		dataType: string
+		lineageTag: 7e1b29a3-818c-4a02-9371-d7db22a91562
+		summarizeBy: none
+		sourceColumn: Considerar na Disponibilidade?
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Motivo da desconsideração'
+		dataType: string
+		lineageTag: 617c181f-2495-429c-a7b6-57beb0017856
+		summarizeBy: none
+		sourceColumn: Motivo da desconsideração
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Código Estabelecimento'
+		dataType: string
+		lineageTag: aa781b28-12d8-4ea0-a45c-4df6930865a6
+		summarizeBy: none
+		sourceColumn: Código Estabelecimento
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nome Estabelecimento'
+		dataType: string
+		lineageTag: f087023f-a5b5-4e11-84e7-02810364eae8
+		summarizeBy: none
+		sourceColumn: Nome Estabelecimento
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cidade
+		dataType: string
+		lineageTag: 0e0c2294-6c2c-4f55-b24c-3d763f724322
+		summarizeBy: none
+		sourceColumn: Cidade
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column UF
+		dataType: string
+		lineageTag: 9685baa2-3c98-424d-8197-1c6ecff7bdbd
+		summarizeBy: none
+		sourceColumn: UF
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tipo de Manutenção'
+		dataType: string
+		lineageTag: 0c8c4ff7-c65c-449d-8880-4497d7993b86
+		summarizeBy: none
+		sourceColumn: Tipo de Manutenção
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data Agendada'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 8909c21e-1c1d-40bc-a4ba-9151fcc6ccf2
+		summarizeBy: none
+		sourceColumn: Data Agendada
+
+		variation Variation
+			isDefault
+			relationship: 49463943-63de-485c-8563-0d87ea991e85
+			defaultHierarchy: LocalDateTable_20435077-9f89-4f08-a47a-c6195c5d1b79.'Hierarquia de datas'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data Previsão Conclusão'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: f391711e-7039-445a-8b6a-e68187b6e367
+		summarizeBy: none
+		sourceColumn: Data Previsão Conclusão
+
+		variation Variation
+			isDefault
+			relationship: ea590b3e-4a99-4313-848a-3484f226c7d1
+			defaultHierarchy: LocalDateTable_d05fab10-3ef6-41a8-8551-64fed828ee7b.'Hierarquia de datas'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data Primeiro Envio da OS'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 95bfe93a-c179-4aec-a922-17c6cd2d44bc
+		summarizeBy: none
+		sourceColumn: Data Primeiro Envio da OS
+
+		variation Variation
+			isDefault
+			relationship: 4eb4c666-4c80-4fbb-97a3-0cf808472406
+			defaultHierarchy: LocalDateTable_ed9372d0-5e5a-458c-aa7e-e797079a5c72.'Hierarquia de datas'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data Aprovação da OS'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 636334db-2f09-4b60-b6ca-0ef41736e195
+		summarizeBy: none
+		sourceColumn: Data Aprovação da OS
+
+		variation Variation
+			isDefault
+			relationship: c8d55871-79d8-4976-8569-70531c4f2ea7
+			defaultHierarchy: LocalDateTable_967aff81-99f3-4a3b-a98a-4a3a05b97c65.'Hierarquia de datas'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Número OS'
+		dataType: string
+		lineageTag: 1492fda2-7fd4-4529-bbfb-b5209d97527f
+		summarizeBy: none
+		sourceColumn: Número OS
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status OS'
+		dataType: string
+		lineageTag: 1fe1be61-8ec5-44bd-ac89-967f0e0ba923
+		summarizeBy: none
+		sourceColumn: Status OS
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Valor OS'
+		dataType: double
+		lineageTag: 1eb97f90-6970-4bf0-bae0-d4c92c851d54
+		summarizeBy: sum
+		sourceColumn: Valor OS
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Informação Adicional 2'
+		dataType: string
+		lineageTag: 782e1891-a174-4149-8c8b-a7977984f325
+		summarizeBy: none
+		sourceColumn: Informação Adicional 2
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status do Protocolo'
+		dataType: string
+		lineageTag: 4f8603f0-2c62-440e-8262-641c6c387dc5
+		summarizeBy: none
+		sourceColumn: Status do Protocolo
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Acompanhamentos
+		dataType: string
+		lineageTag: c26b1043-b34d-44e8-92f0-0eb54a3267f4
+		summarizeBy: none
+		sourceColumn: Acompanhamentos
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data Previsão Entrega Veículo'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: e550165c-29ff-4982-a6bf-9676c54fea77
+		summarizeBy: none
+		sourceColumn: Data Previsão Entrega Veículo
+
+		variation Variation
+			isDefault
+			relationship: 6820d5a7-1004-46e4-9f48-7d26bfc727bf
+			defaultHierarchy: LocalDateTable_2d7817cb-9bc5-45d2-ae56-cd6b6a77b95c.'Hierarquia de datas'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Próximo Acompanhamento'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: b6e25c61-73c0-45e3-b7e6-591cb502db5a
+		summarizeBy: none
+		sourceColumn: Próximo Acompanhamento
+
+		variation Variation
+			isDefault
+			relationship: b7079b9a-1fa9-4319-9440-c8c7aa57c01e
+			defaultHierarchy: LocalDateTable_5f0a2185-f911-4f24-a852-2b586e081d62.'Hierarquia de datas'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Observação
+		dataType: string
+		lineageTag: d5b6fc2c-d371-4cc8-9621-482de6de175b
+		summarizeBy: none
+		sourceColumn: Observação
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data Check-in'
+		dataType: string
+		lineageTag: d5a1bba9-89a5-4f40-8220-540d5f8ddff1
+		summarizeBy: none
+		sourceColumn: Data Check-in
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data Check-out'
+		dataType: string
+		lineageTag: 77098d29-0923-4870-976d-56ac1230dd64
+		summarizeBy: none
+		sourceColumn: Data Check-out
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data Último Acompanhamento'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 57f0215b-d239-4edb-babc-80753ee0f37d
+		summarizeBy: none
+		sourceColumn: Data Último Acompanhamento
+
+		variation Variation
+			isDefault
+			relationship: 75da656c-b88b-401d-a209-0319b2df0423
+			defaultHierarchy: LocalDateTable_f84aa342-831e-49f3-9543-cbc7f115532c.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition protocolos_geral = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(Web.Contents("https://edenred-my.sharepoint.com/personal/telemetria_jbs_edenred_com/Documents/Dados%20Acompanhamento/relatorioAcompanhamento.csv"),[Delimiter=";", Encoding=1252]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"Protocolo (BD)", type text}, {"Protocolo Vinculado Pai", type text}, {"Placa", type text}, {"Código Cliente", type text}, {"Nome do Cliente", type text}, {"Descrição Registro de Defeito", type text}, {"Descrição Solicitação", type text}, {"Situação de Disponibilidade Protocolo", type text}, {"Dias Indisponível", Int64.Type}, {"Data da Parada", type datetime}, {"Considerar na Disponibilidade?", type text}, {"Motivo da desconsideração", type text}, {"Local de Execução da Manutenção", type text}, {"Código Estabelecimento", type text}, {"Nome Estabelecimento", type text}, {"Cidade", type text}, {"UF", type text}, {"Tipo de Manutenção", type text}, {"Data Criação Registro de Defeito", type text}, {"Data Criação Solicitação", type datetime}, {"Data Criação Agendamento", type datetime}, {"Data Agendada", type datetime}, {"Data Chegada Oficina", type text}, {"Data Previsão Início", type datetime}, {"Data Previsão Conclusão", type datetime}, {"Data Primeiro Envio da OS", type datetime}, {"Data Aprovação da OS", type datetime}, {"Data Início Serviço", type datetime}, {"Data Conclusão Serviço", type datetime}, {"Data Retirada do Veículo", type datetime}, {"Número OS", type text}, {"Status OS", type text}, {"Tempo OS parada no status", type text}, {"Valor OS", type number}, {"Tipo de Frota", type text}, {"Informação Adicional 1", type text}, {"Informação Adicional 2", type text}, {"Informação Adicional 3", type text}, {"Informação Adicional 4", type text}, {"Informação Adicional 5", type text}, {"Status do Protocolo", type text}, {"Base de Operações", type text}, {"Acompanhamentos", type text}, {"Status do Contato", type text}, {"Tipo Contato", type text}, {"Canal Acompanhamento", type text}, {"Data Previsão Entrega Veículo", type text}, {"Próximo Acompanhamento", type datetime}, {"Observação", type text}, {"", type text}}),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Tipo Alterado",{""}),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Colunas Removidas",{{"Data Previsão Entrega Veículo", type datetime}}),
+				    #"Colunas Removidas1" = Table.RemoveColumns(#"Tipo Alterado1",{"Status do Contato", "Tipo Contato", "Canal Acompanhamento", "Base de Operações", "Tipo de Frota", "Descrição Registro de Defeito", "Descrição Solicitação", "Local de Execução da Manutenção", "Data Criação Registro de Defeito", "Data Criação Solicitação", "Data Criação Agendamento", "Data Chegada Oficina", "Data Previsão Início", "Data Início Serviço", "Data Conclusão Serviço", "Data Retirada do Veículo", "Tempo OS parada no status", "Informação Adicional 1", "Informação Adicional 3", "Informação Adicional 4", "Informação Adicional 5", "Tipo de Manutenção_1", "Família do Veículo", "Família / Segmento", "Família Manutenção", "Anotacões"}),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Colunas Removidas1", each [Código Cliente] = "223309"),
+				    #"Coluna Duplicada" = Table.DuplicateColumn(#"Linhas Filtradas", "Acompanhamentos", "Acompanhamentos - Copiar"),
+				    #"Texto Extraído Entre os Delimitadores" = Table.TransformColumns(#"Coluna Duplicada", {{"Acompanhamentos - Copiar", each Text.BetweenDelimiters(_, ": ", ","), type text}}),
+				    #"Tipo Alterado2" = Table.TransformColumnTypes(#"Texto Extraído Entre os Delimitadores",{{"Acompanhamentos - Copiar", type date}}),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Tipo Alterado2",{{"Acompanhamentos - Copiar", "Data Último Acompanhamento"}})
+				in
+				    #"Colunas Renomeadas"
+
+	changedProperty = IsHidden
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

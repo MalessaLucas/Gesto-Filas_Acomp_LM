@@ -1,0 +1,7 @@
+role 'Apenas Geral'
+	modelPermission: read
+
+	tablePermission protocolos_geral = [Protocolo (BD)] <> ""
+
+	annotation PBI_Id = 46822f443bef4e4390bedb92db47a2b2
+

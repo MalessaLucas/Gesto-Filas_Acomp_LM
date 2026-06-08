@@ -1,0 +1,521 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.2.0/schema.json",
+  "name": "602ad4e2d5274e5ed0b3",
+  "position": {
+    "x": 13.525426216275715,
+    "y": 189.35596702786,
+    "z": 4000,
+    "height": 513.96619621847719,
+    "width": 1486.6697649389723,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "protocolos_geral"
+                    }
+                  },
+                  "Property": "Protocolo (BD)"
+                }
+              },
+              "queryRef": "protocolos_geral.Protocolo (BD)",
+              "nativeQueryRef": "Protocolo (BD)"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "protocolos_geral"
+                    }
+                  },
+                  "Property": "Status do Protocolo"
+                }
+              },
+              "queryRef": "protocolos_geral.Status do Protocolo",
+              "nativeQueryRef": "Status do Protocolo"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "protocolos_geral"
+                    }
+                  },
+                  "Property": "Observação"
+                }
+              },
+              "queryRef": "protocolos_geral.Observação",
+              "nativeQueryRef": "Observação"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "protocolos_geral"
+                    }
+                  },
+                  "Property": "Tipo de Manutenção"
+                }
+              },
+              "queryRef": "protocolos_geral.Tipo de Manutenção",
+              "nativeQueryRef": "Tipo de Manutenção"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "protocolos_geral"
+                    }
+                  },
+                  "Property": "Placa"
+                }
+              },
+              "queryRef": "protocolos_geral.Placa",
+              "nativeQueryRef": "Placa"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "protocolos_geral"
+                    }
+                  },
+                  "Property": "Informação Adicional 2"
+                }
+              },
+              "queryRef": "protocolos_geral.Informação Adicional 2",
+              "nativeQueryRef": "Informação Adicional 2"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "protocolos_geral"
+                    }
+                  },
+                  "Property": "Número OS"
+                }
+              },
+              "queryRef": "protocolos_geral.Número OS",
+              "nativeQueryRef": "Número OS1"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "protocolos_geral"
+                    }
+                  },
+                  "Property": "Dias Indisponível"
+                }
+              },
+              "queryRef": "Sum(protocolos_geral.Dias Indisponível)",
+              "nativeQueryRef": "Dias Indisponível"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "protocolos_geral"
+                    }
+                  },
+                  "Property": "Nome Estabelecimento"
+                }
+              },
+              "queryRef": "protocolos_geral.Nome Estabelecimento",
+              "nativeQueryRef": "Nome Estabelecimento"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "protocolos_geral"
+                    }
+                  },
+                  "Property": "Código Estabelecimento"
+                }
+              },
+              "queryRef": "protocolos_geral.Código Estabelecimento",
+              "nativeQueryRef": "Código Estabelecimento"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "protocolos_geral"
+                    }
+                  },
+                  "Property": "UF"
+                }
+              },
+              "queryRef": "protocolos_geral.UF",
+              "nativeQueryRef": "UF"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "protocolos_geral"
+                    }
+                  },
+                  "Property": "Cidade"
+                }
+              },
+              "queryRef": "protocolos_geral.Cidade",
+              "nativeQueryRef": "Cidade"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "protocolos_geral"
+                    }
+                  },
+                  "Property": "Data Agendada"
+                }
+              },
+              "queryRef": "protocolos_geral.Data Agendada",
+              "nativeQueryRef": "Data Agendada"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "protocolos_geral"
+                    }
+                  },
+                  "Property": "Data da Parada"
+                }
+              },
+              "queryRef": "protocolos_geral.Data da Parada",
+              "nativeQueryRef": "Data da Parada"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "protocolos_geral"
+                    }
+                  },
+                  "Property": "Data Primeiro Envio da OS"
+                }
+              },
+              "queryRef": "protocolos_geral.Data Primeiro Envio da OS",
+              "nativeQueryRef": "Data Primeiro Envio da OS"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "protocolos_geral"
+                    }
+                  },
+                  "Property": "Data Aprovação da OS"
+                }
+              },
+              "queryRef": "protocolos_geral.Data Aprovação da OS",
+              "nativeQueryRef": "Data Aprovação da OS"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "protocolos_geral"
+                    }
+                  },
+                  "Property": "Próximo Acompanhamento"
+                }
+              },
+              "queryRef": "protocolos_geral.Próximo Acompanhamento",
+              "nativeQueryRef": "Próximo Acompanhamento"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "protocolos_geral"
+                    }
+                  },
+                  "Property": "Data Último Acompanhamento"
+                }
+              },
+              "queryRef": "protocolos_geral.Data Último Acompanhamento",
+              "nativeQueryRef": "Data Último Acompanhamento"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "protocolos_geral"
+                    }
+                  },
+                  "Property": "Data Previsão Entrega Veículo"
+                }
+              },
+              "queryRef": "protocolos_geral.Data Previsão Entrega Veículo",
+              "nativeQueryRef": "Data Previsão Entrega Veículo"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "protocolos_geral"
+                    }
+                  },
+                  "Property": "Valor OS"
+                }
+              },
+              "queryRef": "Sum(protocolos_geral.Valor OS)",
+              "nativeQueryRef": "Valor OS"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "protocolos_geral"
+                    }
+                  },
+                  "Property": "Acompanhamentos"
+                }
+              },
+              "queryRef": "protocolos_geral.Acompanhamentos",
+              "nativeQueryRef": "Acompanhamentos"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "protocolos_geral"
+                  }
+                },
+                "Property": "Data da Parada"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "120.19380658975234D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "protocolos_geral.Informação Adicional 2"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "100.09321797522142D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum(protocolos_geral.Dias Indisponível)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "129.1864454796583D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "protocolos_geral.Nome Estabelecimento"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "129.04236033002772D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "protocolos_geral.Código Estabelecimento"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "36.14406455508163D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "protocolos_geral.UF"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "84.05930994095505D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "protocolos_geral.Data Agendada"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "91.91527468479276D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "protocolos_geral.Data da Parada"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "122.04235093196564D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "protocolos_geral.Data Aprovação da OS"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "142.9537430967007D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "protocolos_geral.Próximo Acompanhamento"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "102.19603804388805D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "protocolos_geral.Data Primeiro Envio da OS"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "150.46904289465806D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "protocolos_geral.Data Último Acompanhamento"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "141.21511262007687D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "protocolos_geral.Status do Protocolo"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "141.11803448343642D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "protocolos_geral.Data Previsão Entrega Veículo"
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

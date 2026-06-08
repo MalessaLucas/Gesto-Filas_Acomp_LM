@@ -1,0 +1,7 @@
+role Admin
+	modelPermission: read
+
+	tablePermission lista_colaboradores = [chave_nome_fila] <> ""
+
+	annotation PBI_Id = 4d732826ae6345cfbc0fa9c3be2a57f7
+

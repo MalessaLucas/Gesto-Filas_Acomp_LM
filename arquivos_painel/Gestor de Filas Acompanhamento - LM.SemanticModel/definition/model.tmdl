@@ -1,0 +1,43 @@
+model Model
+	culture: pt-BR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: pt-BR
+	dataAccessOptions
+		fastCombine
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["lista_colaboradores","protocolos_geral","_medidas","protocolos_agentes","acesso_filas"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table DateTableTemplate_f8e02d5c-254e-4eae-ae9e-92776fd63292
+ref table lista_colaboradores
+ref table protocolos_geral
+ref table LocalDateTable_3b3a09a9-c5aa-4369-937e-ffcebbb6515b
+ref table LocalDateTable_20435077-9f89-4f08-a47a-c6195c5d1b79
+ref table LocalDateTable_d05fab10-3ef6-41a8-8551-64fed828ee7b
+ref table LocalDateTable_ed9372d0-5e5a-458c-aa7e-e797079a5c72
+ref table LocalDateTable_967aff81-99f3-4a3b-a98a-4a3a05b97c65
+ref table LocalDateTable_2d7817cb-9bc5-45d2-ae56-cd6b6a77b95c
+ref table LocalDateTable_5f0a2185-f911-4f24-a852-2b586e081d62
+ref table _medidas
+ref table protocolos_agentes
+ref table LocalDateTable_44b02772-286f-4c33-8b4e-83096a0ef3b1
+ref table LocalDateTable_2c7da030-62b2-4231-8b59-ee6956435317
+ref table LocalDateTable_211303c8-cd10-4e19-b3b0-a1412e337ef2
+ref table LocalDateTable_7cf9b538-9c60-4a21-980b-f426df3aab50
+ref table LocalDateTable_1ab25643-1044-42d3-9669-8a75fd73b64f
+ref table LocalDateTable_2e19cde5-1c96-4183-9616-60cbaa3c62d5
+ref table acesso_filas
+ref table LocalDateTable_f84aa342-831e-49f3-9543-cbc7f115532c
+
+ref role Email
+ref role Admin
+ref role 'Apenas Geral'
+ref role Filas
+
+ref cultureInfo pt-BR
+

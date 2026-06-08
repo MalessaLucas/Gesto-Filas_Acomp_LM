@@ -1,0 +1,65 @@
+table lista_colaboradores
+	lineageTag: ead14a5d-293b-4347-b66d-883c298aeea3
+
+	column Nome
+		dataType: string
+		lineageTag: cd63d518-bb7e-437c-a06f-054d243531da
+		summarizeBy: none
+		sourceColumn: Nome
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fila
+		dataType: string
+		lineageTag: a74731de-e771-4a2c-978c-42de9d48e46f
+		summarizeBy: none
+		sourceColumn: Fila
+
+		annotation SummarizationSetBy = Automatic
+
+	column E-mail
+		dataType: string
+		lineageTag: dbe8f60f-0f2c-4f28-b317-350b5541cd55
+		summarizeBy: none
+		sourceColumn: E-mail
+
+		annotation SummarizationSetBy = Automatic
+
+	column Observação
+		dataType: string
+		lineageTag: 2e0bbef4-fd47-4128-9b1e-6739d0e733f2
+		summarizeBy: none
+		sourceColumn: Observação
+
+		annotation SummarizationSetBy = Automatic
+
+	column chave_nome_fila
+		dataType: string
+		lineageTag: d62a5b2b-0c8c-4de8-9caf-621565825e85
+		summarizeBy: none
+		sourceColumn: chave_nome_fila
+
+		annotation SummarizationSetBy = Automatic
+
+	partition lista_colaboradores = m
+		mode: import
+		source =
+				let
+				    Fonte = Excel.Workbook(Web.Contents("https://edenred-my.sharepoint.com/personal/lucas_malessa_edenred_com/Documents/Gestor%20de%20Filas%20Acompanhamento%20LM/arquivos_gestao/agentes_acompanhamento.xlsx"), null, true),
+				    lista_colaboradores_Sheet = Fonte{[Item="lista_colaboradores",Kind="Sheet"]}[Data],
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(lista_colaboradores_Sheet, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"Nome", type text}, {"E-mail", type text}, {"Fila", type text}, {"Observação", type text}}),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Tipo Alterado", each [Nome] <> null and [Nome] <> ""),
+				    #"Texto Aparado" = Table.TransformColumns(#"Linhas Filtradas",{{"Nome", Text.Trim, type text}}),
+				    #"Texto Limpo" = Table.TransformColumns(#"Texto Aparado",{{"Nome", Text.Clean, type text}}),
+				    #"Personalização Adicionada" = Table.AddColumn(#"Texto Limpo", "chave_nome_fila", each [Nome]& "_" &[Fila]),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Personalização Adicionada",{{"chave_nome_fila", type text}}),
+				    #"Duplicatas Removidas" = Table.Distinct(#"Tipo Alterado1", {"chave_nome_fila"}),
+				    #"Linhas Filtradas1" = Table.SelectRows(#"Duplicatas Removidas", each ([chave_nome_fila] <> null))
+				in
+				    #"Linhas Filtradas1"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

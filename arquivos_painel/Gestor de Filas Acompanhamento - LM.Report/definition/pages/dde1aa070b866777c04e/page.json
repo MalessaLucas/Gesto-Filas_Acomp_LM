@@ -1,0 +1,34 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "name": "dde1aa070b866777c04e",
+  "displayName": "Visão Das Filas",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1500,
+  "objects": {
+    "outspace": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#F3F3F3'"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "8493a55b73835240a4e6",
+      "target": "7d25dde0449d319470a2",
+      "type": "DataFilter"
+    }
+  ]
+}

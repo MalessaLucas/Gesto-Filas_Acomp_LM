@@ -1,0 +1,7 @@
+role Email
+	modelPermission: read
+
+	tablePermission lista_colaboradores = lista_colaboradores[E-mail] == USERNAME()
+
+	annotation PBI_Id = f4d3ac815e614e4896ebf7c8824ec116
+
